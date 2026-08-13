@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovarium · A Liga das Startups | FCJ Venture Builder</title>
+<meta name="description" content="Entre na Liga das Startups. O Innovarium é a plataforma completa da FCJ Venture Builder para você crescer: eventos, comunidade, marketing com IA, feira de negócios, perks e muito mais.">
+<style>
+  :root{
+    --cyan:#00ADC4;
+    --cyan-light:#4FC3D4;
+    --cyan-soft:#93D1D7;
+    --steel:#42869F;
+    --navy-0:#050f18;
+    --navy-1:#081826;
+    --navy-2:#0b2130;
+    --navy-3:#0e2a3a;
+    --panel:rgba(255,255,255,.035);
+    --panel-brd:rgba(255,255,255,.09);
+    --txt:#eaf2f4;
+    --muted:#9fb0b6;
+    --muted-2:#7d8f96;
+    --pink:#e5487a;
+    --purple:#8b5cf6;
+    --grad:linear-gradient(90deg,#e5487a 0%,#8b5cf6 45%,#00ADC4 100%);
+    --grad-cyan:linear-gradient(135deg,#00ADC4 0%,#14C6DE 100%);
+    --btn-grad:linear-gradient(135deg,#016d80 0%,#008ba1 100%);
+    --radius:18px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--navy-1);
+    color:var(--txt);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .cyan-text{color:var(--cyan)}
+
+  /* Background grid + glow */
+  .bg-deco{position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(1000px 600px at 78% -8%, rgba(0,173,196,.18), transparent 60%),
+      radial-gradient(900px 500px at 10% 8%, rgba(139,92,246,.10), transparent 60%),
+      linear-gradient(180deg,var(--navy-0),var(--navy-1) 40%,var(--navy-2));
+  }
+  .bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 80%);
+    mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 80%);
+  }
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(6,18,28,.72);border-bottom:1px solid var(--panel-brd)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.25rem;letter-spacing:.3px}
+  .crown{width:30px;height:30px;flex:none}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{color:var(--muted);font-size:.95rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--cyan-light)}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;border-radius:999px;
+    padding:13px 26px;font-size:.98rem;cursor:pointer;border:none;transition:transform .18s,box-shadow .18s,background .2s;white-space:nowrap}
+  .btn-primary{background:var(--btn-grad);color:#ffffff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.3);box-shadow:0 8px 26px rgba(0,173,196,.32)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,173,196,.45)}
+  .btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--panel-brd)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan-light);transform:translateY(-2px)}
+  .nav .btn{padding:11px 22px}
+  .menu-toggle{display:none;background:none;border:none;color:var(--txt);font-size:1.6rem;cursor:pointer}
+
+  /* Hero */
+  .hero{padding:84px 0 70px;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:2.5px;
+    text-transform:uppercase;color:var(--cyan-soft);margin-bottom:22px}
+  .eyebrow::before{display:none}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.06;font-weight:800;letter-spacing:-1px;margin-bottom:22px}
+  .hero p.sub{font-size:clamp(1.05rem,2.2vw,1.28rem);color:var(--muted);max-width:660px;margin-bottom:34px}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .hero-note{margin-top:20px;font-size:.9rem;color:var(--muted-2)}
+  .hero-stats{display:flex;gap:40px;margin-top:56px;flex-wrap:wrap}
+  .stat b{display:block;font-size:2rem;font-weight:800;background:var(--grad-cyan);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat span{font-size:.86rem;color:var(--muted-2);text-transform:uppercase;letter-spacing:1px}
+
+  /* Section shells */
+  section{padding:72px 0;position:relative}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+  .sec-head .eyebrow{justify-content:center}
+  .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-.5px;margin-bottom:16px}
+  .sec-head p{color:var(--muted);font-size:1.08rem}
+
+  /* Feature grid */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .fcard{background:var(--panel);border:1px solid var(--panel-brd);border-radius:var(--radius);padding:28px 26px;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden}
+  .fcard::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-cyan);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .fcard:hover{transform:translateY(-6px);border-color:rgba(0,173,196,.4);background:rgba(0,173,196,.05)}
+  .fcard:hover::before{transform:scaleX(1)}
+  .ficon{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
+    background:rgba(0,173,196,.12);border:1px solid rgba(0,173,196,.28)}
+  .ficon svg{width:26px;height:26px;stroke:var(--cyan-light)}
+  .fcard h3{font-size:1.16rem;font-weight:700;margin-bottom:8px}
+  .fcard p{color:var(--muted);font-size:.95rem}
+
+  /* Journey / steps */
+  .journey{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+  .step{background:var(--panel);border:1px solid var(--panel-brd);border-radius:var(--radius);padding:30px 24px;position:relative}
+  .step .num{font-size:2.4rem;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px}
+  .step h4{font-size:1.1rem;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.92rem}
+
+  /* Plans */
+  #planos{background:linear-gradient(180deg,transparent,rgba(0,173,196,.04),transparent)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .plan{background:var(--navy-3);border:1px solid var(--panel-brd);border-radius:22px;padding:36px 30px;display:flex;flex-direction:column;position:relative;transition:transform .2s,border-color .2s}
+  .plan:hover{transform:translateY(-6px);border-color:rgba(0,173,196,.45)}
+  .plan.featured{border-color:var(--cyan);box-shadow:0 20px 60px rgba(0,173,196,.18);background:linear-gradient(180deg,rgba(0,173,196,.10),var(--navy-3))}
+  .plan-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--btn-grad);color:#ffffff;
+    font-size:.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
+  .plan-name{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+  .plan-name .em{font-size:.8rem;font-weight:600;color:var(--cyan-soft);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:10px}
+  .plan-tagline{color:var(--muted);font-size:.92rem;min-height:44px;margin-bottom:20px}
+  .price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .price .amount{font-size:2.5rem;font-weight:800;letter-spacing:-1px}
+  .price .per{color:var(--muted-2);font-size:.95rem}
+  .price-sub{color:var(--cyan-light);font-size:.9rem;font-weight:600;margin-bottom:24px;min-height:22px}
+  .plan ul{list-style:none;margin-bottom:28px;flex:1}
+  .plan ul li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;font-size:.94rem;color:var(--txt);border-bottom:1px solid rgba(255,255,255,.05)}
+  .plan ul li:last-child{border-bottom:none}
+  .check{flex:none;width:19px;height:19px;margin-top:2px}
+  .check svg{width:19px;height:19px;stroke:var(--cyan)}
+  .plan .btn{width:100%;justify-content:center}
+  .plans-note{text-align:center;color:var(--muted-2);font-size:.9rem;margin-top:30px}
+
+  /* Benefits strip */
+  .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .bcard{display:flex;gap:16px;align-items:flex-start;padding:22px;background:var(--panel);border:1px solid var(--panel-brd);border-radius:var(--radius)}
+  .bcard .ficon{margin-bottom:0}
+  .bcard h4{font-size:1.05rem;margin-bottom:5px}
+  .bcard p{color:var(--muted);font-size:.9rem}
+
+  /* CTA final */
+  .final{margin:40px auto 0;max-width:var(--maxw);padding:0 24px}
+  .final-inner{background:
+      radial-gradient(700px 300px at 80% 0%, rgba(0,173,196,.22), transparent 65%),
+      linear-gradient(135deg,var(--navy-3),var(--navy-2));
+    border:1px solid rgba(0,173,196,.28);border-radius:28px;padding:60px 44px;text-align:center;position:relative;overflow:hidden}
+  .final-inner h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;margin-bottom:16px}
+  .final-inner p{color:var(--muted);font-size:1.1rem;max-width:560px;margin:0 auto 30px}
+  .final-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  /* FAQ */
+  .faq{max-width:820px;margin:0 auto}
+  .qa{border:1px solid var(--panel-brd);border-radius:14px;margin-bottom:14px;background:var(--panel);overflow:hidden}
+  .qa summary{cursor:pointer;padding:20px 24px;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary .plus{flex:none;width:22px;height:22px;position:relative;transition:transform .25s}
+  .qa summary .plus::before,.qa summary .plus::after{content:"";position:absolute;background:var(--cyan);border-radius:2px}
+  .qa summary .plus::before{top:10px;left:2px;right:2px;height:2px}
+  .qa summary .plus::after{left:10px;top:2px;bottom:2px;width:2px}
+  .qa[open] summary .plus{transform:rotate(135deg)}
+  .qa .ans{padding:0 24px 22px;color:var(--muted);font-size:.96rem}
+
+  /* Footer */
+  footer{border-top:1px solid var(--panel-brd);margin-top:80px;padding:48px 0 40px;color:var(--muted-2)}
+  .foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+  .foot-top p{max-width:340px;font-size:.92rem;margin-top:12px}
+  .foot-links{display:flex;gap:60px;flex-wrap:wrap}
+  .foot-col h5{color:var(--txt);font-size:.85rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}
+  .foot-col a{display:block;color:var(--muted-2);font-size:.92rem;padding:4px 0;transition:color .2s}
+  .foot-col a:hover{color:var(--cyan-light)}
+  .foot-bottom{border-top:1px solid var(--panel-brd);padding-top:24px;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .features,.journey,.benefits{grid-template-columns:repeat(2,1fr)}
+    .plans{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+    .plan.featured{order:-1}
+  }
+  @media(max-width:680px){
+    .nav-links{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:rgba(6,18,28,.98);
+      padding:24px;gap:18px;border-bottom:1px solid var(--panel-brd);display:none}
+    .nav-links.open{display:flex}
+    .nav-links a{width:100%}
+    .menu-toggle{display:block}
+    .features,.journey,.benefits{grid-template-columns:1fr}
+    .hero-stats{gap:28px}
+    .final-inner{padding:44px 22px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+<div class="bg-deco"></div>
+<div class="bg-grid"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg class="crown" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="cg" x1="0" y1="0" x2="48" y2="48">
+          <stop offset="0" stop-color="#e5487a"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#00ADC4"/>
+        </linearGradient></defs>
+        <path d="M8 36l-3-19 10 8 9-15 9 15 10-8-3 19H8z" stroke="url(#cg)" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="39" cy="10" r="2.4" fill="#00ADC4"/><path d="M43 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#e5487a"/>
+      </svg>
+      <span>Innovarium</span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#recursos">Recursos</a>
+      <a href="#jornada">Como funciona</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+      <a class="btn btn-primary" href="https://innovarium.fcjventurebuilder.com" target="_blank" rel="noopener">Entrar na Liga</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Liga das Startups · FCJ Venture Builder</span>
+      <h1>A plataforma onde sua<br><span class="grad-text">startup vira protagonista</span></h1>
+      <p class="sub">O Innovarium reúne, em um só lugar, tudo que sua startup precisa para crescer: eventos e mentorias, comunidade, marketing com IA, feira de negócios, perks exclusivos e uma jornada gamificada que acelera sua evolução no ecossistema.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://innovarium.fcjventurebuilder.com" target="_blank" rel="noopener">
+          Cadastrar minha startup
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#planos">Ver os planos</a>
+      </div>
+      <p class="hero-note">Sem burocracia para começar · Escolha entre entrar com equity ou plano mensal</p>
+      <div class="hero-stats">
+        <div class="stat"><b>9+</b><span>Módulos integrados</span></div>
+        <div class="stat"><b>IA</b><span>Marketing incluído</span></div>
+        <div class="stat"><b>XP</b><span>Jornada gamificada</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Tudo em um só lugar</span>
+      <h2>Um ecossistema completo para acelerar</h2>
+      <p>Cada área do Innovarium foi pensada para tirar sua startup do papel e conectá-la a quem importa. Explore o que você desbloqueia ao entrar na Liga.</p>
+    </div>
+    <div class="features">
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg></div>
+        <h3>Cockpit da startup</h3>
+        <p>Acompanhe MRR, MAU, runway e burn rate em um painel único. Sua startup, sempre com métricas na mão.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Eventos & Mentorias</h3>
+        <p>Agenda de mentorias, workshops, demo days e encontros do ecossistema, presenciais e online, com confirmação e relatórios.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3>Comunidade</h3>
+        <p>Timeline, fórum, chat e sua rede de contatos. O espaço social onde empreendedores trocam, colaboram e crescem juntos.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg></div>
+        <h3>Marketing com IA</h3>
+        <p>Central para criar e organizar o conteúdo da sua marca com apoio de Inteligência Artificial. Peças prontas para seus canais.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5M4 9v11h16V9M9 9v11M15 9v11"/></svg></div>
+        <h3>Merkatum</h3>
+        <p>A feira de negócios da plataforma: publique ofertas e demandas, encontre parceiros e feche negócios dentro do ecossistema.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 010 18M12 3a15 15 0 000 18M3 12h18"/></svg></div>
+        <h3>Ecossistema</h3>
+        <p>Mantenha os dados da sua startup completos (cap table, métricas, pitch e equipe) e melhore sua avaliação nas competições.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>
+        <h3>InnovaPlay</h3>
+        <p>A central de vídeos sobre inovação: episódios, podcasts e aulas sobre empreendedorismo, venture building e tendências.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 010-5c3 0 4 5 4 5M12 7h4a2.5 2.5 0 000-5c-3 0-4 5-4 5"/></svg></div>
+        <h3>Perks exclusivos</h3>
+        <p>Descontos e benefícios de parceiros com condições especiais: ferramentas e serviços que economizam o caixa da sua startup.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 7a7 7 0 01-14 0zM6 21h12M9 21v-4M15 21v-4M12 17v-3"/></svg></div>
+        <h3>Gamificação & Jogos</h3>
+        <p>Ganhe XP, evolua na jornada da Liga e desafie outros membros na Arena, ganhando reconhecimento e visibilidade para sua startup.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div>
+        <h3>Competições & Portfólio</h3>
+        <p>Participe de competições, seja acompanhado por mentores e Guardiões e ganhe destaque na gestão de portfólio da FCJ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section id="jornada">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Comece em minutos</span>
+      <h2>Sua jornada na Liga</h2>
+      <p>Do cadastro ao crescimento, o caminho é simples e guiado, com suporte por WhatsApp e o assistente Oráculo dentro da plataforma.</p>
+    </div>
+    <div class="journey">
+      <div class="step reveal"><div class="num">1</div><h4>Cadastre sua startup</h4><p>Crie sua conta em innovarium.fcjventurebuilder.com e ative o perfil de Empreendedor.</p></div>
+      <div class="step reveal"><div class="num">2</div><h4>Escolha seu plano</h4><p>Entre com equity ou com plano mensal. A decisão é sua e pode mudar depois.</p></div>
+      <div class="step reveal"><div class="num">3</div><h4>Complete seu perfil</h4><p>Preencha os dados da startup no Ecossistema e desbloqueie mentorias e competições.</p></div>
+      <div class="step reveal"><div class="num">4</div><h4>Cresça e evolua</h4><p>Use eventos, comunidade, marketing com IA e perks para acelerar, acumulando XP na jornada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Planos para startups</span>
+      <h2>Escolha como entrar na Liga</h2>
+      <p>Três formas de fazer parte do Innovarium. Todas dão acesso completo à plataforma. O que muda é como você investe: em participação, em um modelo híbrido ou em mensalidade fixa.</p>
+    </div>
+    <div class="plans">
+      <!-- Aliado -->
+      <div class="plan reveal">
+        <div class="plan-name"><span class="em">Plano Aliado</span></div>
+        <div class="plan-tagline">Para startups que querem entrar sem custo mensal, formando parceria com a FCJ.</div>
+        <div class="price"><span class="amount">5%</span><span class="per">equity</span></div>
+        <div class="price-sub">Modelo de conversão · R$ 0/mês</div>
+        <ul>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Acesso completo à plataforma</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Sem mensalidade: você paga em participação</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Eventos, comunidade e perks liberados</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Marketing com IA e feira de negócios</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Mentoria e acompanhamento de Guardiões</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://innovarium.fcjventurebuilder.com" target="_blank" rel="noopener">Entrar como Aliado</a>
+      </div>
+
+      <!-- Nobre (featured) -->
+      <div class="plan featured reveal">
+        <span class="plan-tag">Mais equilibrado</span>
+        <div class="plan-name"><span class="em">Plano Nobre</span></div>
+        <div class="plan-tagline">O meio-termo: menos participação, uma mensalidade acessível e todo o poder da Liga.</div>
+        <div class="price"><span class="amount">3%</span><span class="per">equity</span></div>
+        <div class="price-sub">+ R$ 150/mês</div>
+        <ul>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Tudo do plano Aliado</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Menor participação (3% em vez de 5%)</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Mensalidade acessível de R$ 150</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Prioridade em eventos e destaque na Liga</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Equilíbrio ideal entre caixa e participação</li>
+        </ul>
+        <a class="btn btn-primary" href="https://innovarium.fcjventurebuilder.com" target="_blank" rel="noopener">Entrar como Nobre</a>
+      </div>
+
+      <!-- Soberano -->
+      <div class="plan reveal">
+        <div class="plan-name"><span class="em">Plano Soberano</span></div>
+        <div class="plan-tagline">Para quem quer soberania total: sem abrir mão de participação na startup.</div>
+        <div class="price"><span class="amount">R$ 500</span><span class="per">/mês</span></div>
+        <div class="price-sub">Sem equity · 100% da sua startup é sua</div>
+        <ul>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Tudo dos planos anteriores</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Zero participação: sua equity fica intacta</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Mensalidade fixa e previsível</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Acesso integral a todos os módulos</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Ideal para startups com caixa e tração</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://innovarium.fcjventurebuilder.com" target="_blank" rel="noopener">Entrar como Soberano</a>
+      </div>
+    </div>
+    <p class="plans-note">Você pode trocar de plano a qualquer momento nas configurações da conta. Dúvidas sobre qual escolher? Fale com o time da FCJ dentro da plataforma.</p>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Por que o Innovarium</span>
+      <h2>Mais que uma plataforma, uma Liga</h2>
+    </div>
+    <div class="benefits">
+      <div class="bcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></div>
+        <div><h4>Aceleração de verdade</h4><p>Métricas, mentoria e competições que empurram sua startup para o próximo estágio.</p></div>
+      </div>
+      <div class="bcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg></div>
+        <div><h4>Conexões que fecham negócio</h4><p>Feira Merkatum, comunidade ativa e uma rede de empreendedores e parceiros ao seu alcance.</p></div>
+      </div>
+      <div class="bcard reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><h4>Respaldo da FCJ Venture Builder</h4><p>Você entra em um ecossistema estruturado, com suporte e acompanhamento de quem constrói startups.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final reveal">
+  <div class="final-inner">
+    <span class="eyebrow" style="justify-content:center">Pronto para começar?</span>
+    <h2>Sua startup já pode aproveitar todo o Innovarium</h2>
+    <p>Cadastre-se hoje e desbloqueie eventos, comunidade, marketing com IA, perks e a jornada da Liga das Startups.</p>
+    <div class="final-cta">
+      <a class="btn btn-primary" href="https://innovarium.fcjventurebuilder.com" target="_blank" rel="noopener">
+        Cadastrar minha startup
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#planos">Comparar planos</a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Perguntas rápidas</h2>
+    </div>
+    <div class="faq">
+      <details class="qa reveal"><summary>Qual a diferença entre os três planos? <span class="plus"></span></summary><div class="ans">Todos dão acesso completo à plataforma. A diferença está em como você investe: no <b>Aliado</b> você entra dando 5% de equity e sem mensalidade; no <b>Nobre</b>, 3% de equity mais R$ 150/mês; e no <b>Soberano</b>, R$ 500/mês sem abrir mão de nenhuma participação.</div></details>
+      <details class="qa reveal"><summary>Posso trocar de plano depois? <span class="plus"></span></summary><div class="ans">Sim. O plano pode ser alterado a qualquer momento nas configurações da conta, conforme o momento e a estratégia da sua startup.</div></details>
+      <details class="qa reveal"><summary>O que significa "entrar com equity"? <span class="plus"></span></summary><div class="ans">Nos planos Aliado e Nobre, parte (ou todo) o valor da sua participação no Innovarium é pago em participação societária na sua startup, em vez de mensalidade. É uma forma de começar preservando o caixa. Os detalhes e condições são formalizados com o time da FCJ.</div></details>
+      <details class="qa reveal"><summary>Preciso pagar para testar? <span class="plus"></span></summary><div class="ans">Você cria sua conta e conhece a plataforma pela página de cadastro. A definição do plano acontece com o time do programa, e o plano Aliado permite entrar sem custo mensal.</div></details>
+      <details class="qa reveal"><summary>Quem está por trás do Innovarium? <span class="plus"></span></summary><div class="ans">O Innovarium é a plataforma da <b>FCJ Venture Builder</b>: a Liga das Startups, um ecossistema completo para acelerar startups por meio de eventos, comunidade, negócios e mentoria.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="brand">
+          <svg class="crown" viewBox="0 0 48 48" fill="none"><path d="M8 36l-3-19 10 8 9-15 9 15 10-8-3 19H8z" stroke="url(#cg)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="39" cy="10" r="2.4" fill="#00ADC4"/></svg>
+          <span>Innovarium</span>
+        </div>
+        <p>A Liga das Startups da FCJ Venture Builder. Um ecossistema completo para sua startup crescer.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>Plataforma</h5>
+          <a href="#recursos">Recursos</a>
+          <a href="#jornada">Como funciona</a>
+          <a href="#planos">Planos</a>
+        </div>
+        <div class="foot-col">
+          <h5>Comece</h5>
+          <a href="https://innovarium.fcjventurebuilder.com" target="_blank" rel="noopener">Cadastrar startup</a>
+          <a href="https://innovarium.fcjventurebuilder.com" target="_blank" rel="noopener">Entrar</a>
+          <a href="#faq">Dúvidas</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2024 FCJ Venture Builder · Innovarium</span>
+      <span>innovarium.fcjventurebuilder.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  var mt=document.getElementById('menuToggle'),nl=document.getElementById('navLinks');
+  mt.addEventListener('click',function(){nl.classList.toggle('open')});
+  nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nl.classList.remove('open')})});
+  // Reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
